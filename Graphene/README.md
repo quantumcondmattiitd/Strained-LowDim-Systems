@@ -34,12 +34,9 @@ For a user-defined strain range
 S1 → S2
 ```
 
-the simulations compute the evolution of:
+the simulations compute the evolution of these quantities for the chosen strain range:
 
-- Left Majorana polarization
-- Right Majorana polarization
-- Upper Majorana polarization
-- Lower Majorana polarization
+- Majorana polarization
 - Mode splitting
 - Bulk energy gap
 - Low-energy eigenvalue spectrum
