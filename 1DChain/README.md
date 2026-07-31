@@ -1,10 +1,10 @@
+# 1D NANOWIRE MATLAB CODE
 
-1D NANOWIRE MATLAB CODE
-Strain-controlled Majorana and Andreev bound states
+## Strain-controlled Majorana and Andreev bound states
 
 
-Associated manuscript
----------------------
+### Associated manuscript
+
 Shubhanshu Karoliya, Ekta, and Gargee Sharma,
 "Strain-controlled crossover between Majorana and Andreev bound states in
 disordered superconductor-semiconductor heterostructures",
@@ -27,12 +27,11 @@ Eqs. (1), (8), (9), (32), and (33) of the manuscript. The principal 1D results
 are presented in Figs. 3-5, 9 and 10 of the manuscript.
 
 
+## 1. CONTENTS OF THE PACKAGE
 
-1. CONTENTS OF THE PACKAGE
 
+### Main scripts
 
-Main scripts
-------------
 
 1. Wavefunction_plot.m
 
@@ -64,8 +63,8 @@ Main scripts
        - a plot of the complete energy spectrum E/Delta as a function of
          h/Delta.
 
-Supporting functions
---------------------
+### Supporting functions
+
 
 3. paramset.m
 
@@ -130,19 +129,18 @@ Supporting functions
    The random-number seed makes a generated realization reproducible.
 
 
-================================================================================
-2. SOFTWARE REQUIREMENTS
-================================================================================
+## 2. SOFTWARE REQUIREMENTS
 
-Required
---------
+
+### Required
+
 
 - MATLAB.
 - All six .m files must be in the same directory, or their directory must be
   added to the MATLAB path.
 
-Conditionally required
-----------------------
+### Conditionally required
+
 
 - The Statistics and Machine Learning Toolbox is required only when
   disorder_flag = 'generated', because VIMP_generate.m uses normrnd.
@@ -150,8 +148,8 @@ Conditionally required
   The clean and stored-disorder options do not generate Gaussian random
   amplitudes during a run.
 
-Plot appearance
----------------
+### Plot appearance
+
 
 - The plotting commands use the MATLAB LaTeX interpreter.
 - The plotting commands request the Times New Roman font. If this font is not
@@ -159,9 +157,8 @@ Plot appearance
   results.
 
 
-================================================================================
-3. DEFAULT MODEL PARAMETERS
-================================================================================
+## 3. DEFAULT MODEL PARAMETERS
+
 
 The supplied call paramset(0) uses:
 
@@ -187,9 +184,8 @@ position-dependent strain modify the effective local parameters and can shift
 the transition observed in the finite system.
 
 
-================================================================================
-4. PHYSICAL MODEL IMPLEMENTED BY THE CODE
-================================================================================
+## 4. PHYSICAL MODEL IMPLEMENTED BY THE CODE
+
 
 The code describes a finite proximitized Rashba nanowire with open boundaries.
 The model contains nearest-neighbour hopping, Rashba spin-orbit coupling, an
@@ -208,8 +204,8 @@ The supplied code treats str0 as the coefficient used to construct the
 site-dependent array str. It is therefore important to distinguish str0 from
 the largest local value of str.
 
-Asymmetric/linear profile
--------------------------
+### Asymmetric/linear profile
+
 
 For
 
@@ -229,8 +225,8 @@ Thus, in the current implementation,
 
 The local modulation increases monotonically from one end to the other.
 
-Symmetric profile
------------------
+### Symmetric profile
+
 
 For
 
@@ -248,9 +244,8 @@ the code uses:
 
 The modulation is strongest near the two boundaries and weaker near the centre.
 
-================================================================================
-5. DISORDER MODEL
-================================================================================
+## 5. DISORDER MODEL
+
 
 The disorder potential is a sum of exponentially decaying impurity potentials:
 
@@ -278,8 +273,8 @@ The number of impurities is:
 where L is in Angstroms, 10000 Angstrom = 1 micrometre, and nd is the impurity
 density per micrometre.
 
-Stored disorder
----------------
+### Stored disorder
+
 
 Use:
 
@@ -298,8 +293,8 @@ The manuscript identifies the corresponding 1D disorder parameters as:
 The stored numerical array is used directly, so no random-number generation is
 performed and the result is exactly reproducible.
 
-New disorder
-------------
+### New disorder
+
 
 Use:
 
@@ -327,9 +322,8 @@ V0, lambda, nd, and seed, or save Vimp manually, if the realization is needed
 later.
 
 
-================================================================================
-6. HOW TO RUN THE CODE
-================================================================================
+## 6. HOW TO RUN THE CODE
+
 
 1. Place the following files in one directory:
 
@@ -364,18 +358,17 @@ Both scripts begin with clc and clear. Running either script clears the Command
 Window and removes existing variables from the MATLAB workspace.
 
 
-================================================================================
-7. USING Wavefunction_plot.m
-================================================================================
+## 7. USING Wavefunction_plot.m
 
-Purpose
--------
+
+### Purpose
+
 
 This script diagonalizes the Hamiltonian at one chosen parameter point and
 plots the spatial weights of the two Majorana components.
 
-Parameters to edit in Section 1
--------------------------------
+### Parameters to edit in Section 1
+
 
     mu      chemical potential in meV;
     h       Zeeman energy in meV;
@@ -388,8 +381,8 @@ The script also calculates:
 The value hc is included as a useful clean-system reference but does not
 automatically determine h.
 
-Select the strain profile in Section 2
---------------------------------------
+### Select the strain profile in Section 2
+
 
 Examples:
 
@@ -401,8 +394,8 @@ or
 
 The equivalent aliases 'linear' and 'symmetric' are also accepted.
 
-Select the disorder option in Section 3
----------------------------------------
+### Select the disorder option in Section 3
+
 
 Clean system:
 
@@ -419,8 +412,8 @@ New generated configuration:
 
 and then specify V0, lambda, nd, and seed.
 
-Calculation performed
----------------------
+### Calculation performed
+
 
 The script constructs H, performs full exact diagonalization,
 
@@ -442,8 +435,8 @@ The left and right integrated polarizations are:
     P^l = sum of the local polarization over sites 1,...,N/2;
     P^r = sum over sites N/2+1,...,N.
 
-Energy diagnostics
-------------------
+### Energy diagnostics
+
 
 With the eigenvalues denoted by d and indexed as in the script:
 
@@ -453,8 +446,8 @@ With the eigenvalues denoted by d and indexed as in the script:
 
 These are the particle-hole energy separations used in the manuscript plots.
 
-Output
-------
+### Output
+
 
 The script creates one spatial-profile figure with:
 
@@ -466,17 +459,16 @@ The script creates one spatial-profile figure with:
 
 The current plotting commands assign red to mjA and blue to mjB.
 
-================================================================================
-8. USING Energy_spectrum_MPOL_plot.m
-================================================================================
+## 8. USING Energy_spectrum_MPOL_plot.m
 
-Purpose
--------
+
+### Purpose
+
 
 This script studies the evolution of the system over a range of Zeeman fields.
 
-Parameters to edit in Section 1
--------------------------------
+### Parameters to edit in Section 1
+
 
     mu      chemical potential in meV;
     str0    coefficient controlling the strain profile.
@@ -489,13 +481,13 @@ The supplied Zeeman-field grid is:
 Change hvals to alter the number of field points. Change the endpoints in HH to
 alter the field interval.
 
-Select strain and disorder
---------------------------
+### Select strain and disorder
+
 
 Use the same strain and disorder flags described above.
 
-Calculation performed at each field
------------------------------------
+### Calculation performed at each field
+
 
 For every h in HH, the script:
 
@@ -506,8 +498,8 @@ For every h in HH, the script:
     5. calculates the zero-energy Majorana-polarization density;
     6. integrates it over the left and right halves.
 
-Main workspace variables
-------------------------
+### Main workspace variables
+
 
     HH        Zeeman-field array;
     E         complete eigenvalue spectrum;
@@ -517,8 +509,8 @@ Main workspace variables
     MPx_R     right Majorana polarization;
     PMX       site-resolved real Majorana polarization.
 
-Output figures
---------------
+### Output figures
+
 
 Figure 1:
 
@@ -537,9 +529,8 @@ Figure 2:
     with the displayed vertical range restricted to [-2,2].
 
 
-================================================================================
-9. REPRODUCING THE MANUSCRIPT FIGURES
-================================================================================
+## 9. REPRODUCING THE MANUSCRIPT FIGURES
+
 
 The 1D figures in the manuscript are composite figures assembled from multiple
 runs at different values of mu, h, str0, strain profile, and disorder choice.
@@ -558,8 +549,8 @@ For a clean calculation, select:
 Then set mu, h, str0, and the strain flag to the values printed in the relevant
 figure panel or stated in the manuscript.
 
-Important distinction
----------------------
+### Important distinction
+
 
 The 'generated' option is provided for exploring additional disorder
 realizations. It does not reproduce stored configuration 4 merely by choosing
@@ -567,9 +558,8 @@ similar V0, lambda, and nd values, unless the original random-number sequence is
 also reproduced. Use the stored configuration for the manuscript result.
 
 
-================================================================================
-10. NUMERICAL AND IMPLEMENTATION NOTES
-================================================================================
+## 10. NUMERICAL AND IMPLEMENTATION NOTES
+
 
 1. Dense diagonalization
 
@@ -620,55 +610,52 @@ also reproduced. Use the stored configuration for the manuscript result.
    On case-sensitive systems, use the exact filenames supplied in this package.
 
 
-================================================================================
-12. TROUBLESHOOTING
-================================================================================
+## 12. TROUBLESHOOTING
 
-"Undefined function or variable"
---------------------------------
+
+### "Undefined function or variable"
+
 
 Confirm that all supporting .m files are in the Current Folder or on the MATLAB
 path.
 
-"Unrecognized function or variable 'normrnd'"
----------------------------------------------
+### "Unrecognized function or variable 'normrnd'"
+
 
 The generated-disorder option requires the Statistics and Machine Learning
 Toolbox. Use disorder_flag = 'clean' or 'stored' when that toolbox is not
 available.
 
-Dimension mismatch involving Vimp or mu
----------------------------------------
+### Dimension mismatch involving Vimp or mu
+
 
 Confirm that N = 400 when using VIMP_stored.m. The stored vectors are defined
 for the supplied 400-site system.
 
 
-The Zeeman sweep is slow
--------------------------
+### The Zeeman sweep is slow
+
 
 Reduce hvals for testing. Restore the desired resolution for the final
 calculation.
 
-The plotted low-energy states are not the states closest to zero
-----------------------------------------------------------------
+### The plotted low-energy states are not the states closest to zero
+
 
 Check whether d is ordered. Sort the eigenvalues and apply the same ordering to
 the eigenvectors before using indices 2N, 2N+1, and neighbouring indices.
 
-Plot text or font appears different
------------------------------------
+### Plot text or font appears different
+
 
 Confirm that the LaTeX interpreter is supported and Times New Roman is
 installed. Font substitution does not change the calculated data.
 
-================================================================================
-13. SCOPE OF THIS README
-================================================================================
+## 13. SCOPE OF THIS README
+
 
 This README documents only the strictly 1D nanowire code contained in this
 package. Separate README files should accompany the quasi-1D and graphene
 implementations because their Hamiltonian dimensions, symmetry classes,
 Majorana-polarization definitions, geometries, strain profiles, and output
 quantities are different.
-================================================================================
