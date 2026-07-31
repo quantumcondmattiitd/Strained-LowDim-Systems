@@ -1,7 +1,7 @@
-================================================================================
+
 1D NANOWIRE MATLAB CODE
 Strain-controlled Majorana and Andreev bound states
-================================================================================
+
 
 Associated manuscript
 ---------------------
@@ -27,9 +27,9 @@ Eqs. (1), (8), (9), (32), and (33) of the manuscript. The principal 1D results
 are presented in Figs. 3-5, 9 and 10 of the manuscript.
 
 
-================================================================================
+
 1. CONTENTS OF THE PACKAGE
-================================================================================
+
 
 Main scripts
 ------------
