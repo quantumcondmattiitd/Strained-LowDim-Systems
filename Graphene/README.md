@@ -1,5 +1,12 @@
 # Strain and Disorder in Graphene Heterostructures
 
+### Associated manuscript
+
+Shubhanshu Karoliya, Ekta, and Gargee Sharma,
+"Strain-controlled crossover between Majorana and Andreev bound states in
+disordered superconductor-semiconductor heterostructures",
+arXiv:2605.11066v1 (2026).
+
 This repository contains the simulation codes used to study the interplay between strain, disorder, and Majorana bound states in graphene-based superconductor-semiconductor heterostructures within the Bogoliubov–de Gennes formalism using the Kwant package.
 
 The graphene nanostructures are modeled with two different edge terminations:
@@ -62,4 +69,26 @@ The code also uses the following Python standard library modules, which are incl
 - `multiprocessing`
 
 Install the required packages before running the simulations.
+
+## SUGGESTED CITATION
+
+Please cite the associated preprint when using this code:
+
+Shubhanshu Karoliya, Ekta, and Gargee Sharma,
+"Strain-controlled crossover between Majorana and Andreev bound states in
+disordered superconductor-semiconductor heterostructures",
+arXiv:2605.11066v1 (2026).
+
+BibTeX:
+
+    @article{Karoliya2026Strain,
+      title        = {Strain-controlled crossover between Majorana and Andreev
+                  bound states in disordered superconductor-semiconductor
+                  heterostructures},
+      author       = {Karoliya, Shubhanshu and Ekta and Sharma, Gargee},
+      year         = {2026},
+      eprint       = {2605.11066},
+      archivePrefix= {arXiv},
+      primaryClass = {cond-mat.mes-hall}
+            }
 
