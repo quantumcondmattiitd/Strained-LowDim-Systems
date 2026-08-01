@@ -1,5 +1,12 @@
 # Strain-Dependent Majorana Polarization Calculations
 
+### Associated manuscript
+
+Shubhanshu Karoliya, Ekta, and Gargee Sharma,
+"Strain-controlled crossover between Majorana and Andreev bound states in
+disordered superconductor-semiconductor heterostructures",
+arXiv:2605.11066v1 (2026).
+
 This script computes the evolution of the low-energy spectrum and Majorana polarization as a function of strain for a graphene nanostrip with proximity-induced superconductivity. For each strain value, the Bogoliubov–de Gennes (BdG) Hamiltonian is constructed, diagonalized using sparse shift-invert methods, and the Majorana polarization is evaluated. Independent strain values are distributed across multiple CPU cores using Python's `multiprocessing` module to reduce computation time. :contentReference[oaicite:0]{index=0}
 
 ---
@@ -122,3 +129,25 @@ Before running `plot_for_strain.py`, ensure that the data files correspond to th
 - If any of these parameters are changed, rerun the main simulation before plotting.
 - The plotting script assumes that the low-energy eigenvalues are stored in ascending order. The band gap and Majorana mode splitting are computed from the eigenvalues nearest zero energy.
 - The number of computed eigenstates should remain unchanged; otherwise, the indices used for calculating the band gap and mode splitting must be updated accordingly.
+
+## SUGGESTED CITATION
+
+Please cite the associated preprint when using this code:
+
+Shubhanshu Karoliya, Ekta, and Gargee Sharma,
+"Strain-controlled crossover between Majorana and Andreev bound states in
+disordered superconductor-semiconductor heterostructures",
+arXiv:2605.11066v1 (2026).
+
+BibTeX:
+
+    @article{Karoliya2026Strain,
+      title        = {Strain-controlled crossover between Majorana and Andreev
+                  bound states in disordered superconductor-semiconductor
+                  heterostructures},
+      author       = {Karoliya, Shubhanshu and Ekta and Sharma, Gargee},
+      year         = {2026},
+      eprint       = {2605.11066},
+      archivePrefix= {arXiv},
+      primaryClass = {cond-mat.mes-hall}
+            }
