@@ -383,7 +383,7 @@ The disorder realization is uniquely determined by `seed_dis`. Changing only thi
 - The notebook `preview_pol_ldos.ipynb` demonstrates the complete simulation workflow.
 - Each Python module contains detailed docstrings and inline comments describing the available functions and their arguments.
 
-## . SUGGESTED CITATION
+## SUGGESTED CITATION
 
 Please cite the associated preprint when using this code:
 
