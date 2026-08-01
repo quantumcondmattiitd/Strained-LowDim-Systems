@@ -8,7 +8,7 @@
 Shubhanshu Karoliya, Ekta, and Gargee Sharma,
 "Strain-controlled crossover between Majorana and Andreev bound states in
 disordered superconductor-semiconductor heterostructures",
-BT15630 Karoliya.
+arXiv:2605.11066v1 (2026).
 
 This package contains the MATLAB code for the strictly one-dimensional (1D)
 semiconductor-superconductor nanowire calculations discussed in the manuscript.
@@ -710,7 +710,30 @@ the eigenvectors before using indices 2N, 2N+1, and neighbouring indices.
 Confirm that the LaTeX interpreter is supported and Times New Roman is
 installed. Font substitution does not change the calculated data.
 
-## 13. SCOPE OF THIS README
+## 13. SUGGESTED CITATION
+
+Please cite the associated preprint when using this code:
+
+Shubhanshu Karoliya, Ekta, and Gargee Sharma,
+"Strain-controlled crossover between Majorana and Andreev bound states in
+disordered superconductor-semiconductor heterostructures",
+arXiv:2605.11066v1 (2026).
+
+BibTeX:
+
+    @article{Karoliya2026Strain,
+      title        = {Strain-controlled crossover between Majorana and Andreev
+                  bound states in disordered superconductor-semiconductor
+                  heterostructures},
+      author       = {Karoliya, Shubhanshu and Ekta and Sharma, Gargee},
+      year         = {2026},
+      eprint       = {2605.11066},
+      archivePrefix= {arXiv},
+      primaryClass = {cond-mat.mes-hall}
+            }
+
+
+## 14. SCOPE OF THIS README
 
 
 This README documents only the strictly 1D nanowire code contained in this
