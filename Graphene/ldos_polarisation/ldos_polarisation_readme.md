@@ -1,5 +1,12 @@
 # Strain and Disorder Effects on Majorana Modes in Graphene Nanostrips
 
+### Associated manuscript
+
+Shubhanshu Karoliya, Ekta, and Gargee Sharma,
+"Strain-controlled crossover between Majorana and Andreev bound states in
+disordered superconductor-semiconductor heterostructures",
+arXiv:2605.11066v1 (2026).
+
 This repository contains the implementation used to investigate the effects of strain and disorder on Majorana bound states (MBSs) in finite graphene nanostrips with proximity-induced superconductivity. The simulations are performed using the **Kwant** package together with custom modules for system construction, polarization analysis, and local density of states (LDOS) calculations.
 
 ---
@@ -375,3 +382,25 @@ The disorder realization is uniquely determined by `seed_dis`. Changing only thi
 - Different strain profiles can be selected through the `direction` parameter.
 - The notebook `preview_pol_ldos.ipynb` demonstrates the complete simulation workflow.
 - Each Python module contains detailed docstrings and inline comments describing the available functions and their arguments.
+
+## . SUGGESTED CITATION
+
+Please cite the associated preprint when using this code:
+
+Shubhanshu Karoliya, Ekta, and Gargee Sharma,
+"Strain-controlled crossover between Majorana and Andreev bound states in
+disordered superconductor-semiconductor heterostructures",
+arXiv:2605.11066v1 (2026).
+
+BibTeX:
+
+    @article{Karoliya2026Strain,
+      title        = {Strain-controlled crossover between Majorana and Andreev
+                  bound states in disordered superconductor-semiconductor
+                  heterostructures},
+      author       = {Karoliya, Shubhanshu and Ekta and Sharma, Gargee},
+      year         = {2026},
+      eprint       = {2605.11066},
+      archivePrefix= {arXiv},
+      primaryClass = {cond-mat.mes-hall}
+            }
