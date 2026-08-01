@@ -357,6 +357,44 @@ later.
 Both scripts begin with clc and clear. Running either script clears the Command
 Window and removes existing variables from the MATLAB workspace.
 
+## Exact input parameters used for the manuscript figures
+
+The values of the chemical potential \(\mu\) and Zeeman energy \(h\) displayed in the manuscript figures are rounded for readability. Consequently, entering the rounded values shown in the figure labels may produce small differences in the calculated Majorana polarization, excitation gap \(\xi\), and energy splitting \(\delta E\) between the two eigenstates closest to zero energy.
+
+For accurate reproduction of the manuscript results, use the input values listed below. The induced superconducting gap is
+
+\[
+\Delta = 0.3\ \text{meV}.
+\]
+
+The chemical potential is kept fixed throughout the 1D and quasi-1D nanowire calculations:
+
+\[
+\mu = 1.0\ \text{meV}
+    = \frac{10}{3}\Delta
+    \approx 3.3333\Delta.
+\]
+
+For numerical reproduction, it is preferable to enter the parameters directly in meV, for example,
+
+```matlab
+mu = 1.0;   % Chemical potential in meV
+
+### Input parameters for individual manuscript figures
+
+| System | Manuscript figure panel(s) | Exact mu used in the code | Exact h used in the code | Equivalent h/Delta |
+|---|---|---:|---:|---:|
+| 1D nanowire | Fig. 3(a-i)–(a-iii) | 1.0 meV | 1.20 meV | 4 |
+| 1D nanowire | Fig. 4(a-i)–(a-iii) | 1.0 meV | 0.90 meV | 3 |
+| 1D nanowire | Fig. 5(a-i)–(a-iii) | 1.0 meV | 2.20 meV | 7.3333 |
+| 1D nanowire | Fig. 5(b-i)–(b-ii) | 1.0 meV | 1.60 meV | 5.3333 |
+| 1D nanowire | Fig. 5(b-iii) | 1.0 meV | 2.45 meV | 8.1667 |
+| 1D nanowire | Fig. 8(a-i) | 1.0 meV | 1.25 meV | 4.1667 |
+| 1D nanowire | Fig. 9(a-i)–(a-vi) | 1.0 meV | 1.25 meV | 4.1667 |
+| 1D nanowire | Fig. 10(a-i)–(a-vi) | 1.0 meV | 1.25 meV | 4.1667 |
+| Quasi-1D nanowire | Fig. 11(a-i)–(a-v) | 1.0 meV | 1.20 meV | 4 |
+| Quasi-1D nanowire | Fig. 11(b-i)–(b-v) | 1.0 meV | 1.60 meV | 5.3333 |
+
 
 ## 7. USING Wavefunction_plot.m
 
