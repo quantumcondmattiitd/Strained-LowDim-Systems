@@ -7,7 +7,7 @@ Shubhanshu Karoliya, Ekta, and Gargee Sharma,
 disordered superconductor-semiconductor heterostructures",
 arXiv:2605.11066v1 (2026).
 
-This script computes the evolution of the low-energy spectrum and Majorana polarization as a function of strain for a graphene nanostrip with proximity-induced superconductivity. For each strain value, the Bogoliubov–de Gennes (BdG) Hamiltonian is constructed, diagonalized using sparse shift-invert methods, and the Majorana polarization is evaluated. Independent strain values are distributed across multiple CPU cores using Python's `multiprocessing` module to reduce computation time. :contentReference[oaicite:0]{index=0}
+This script computes the evolution of the low-energy spectrum and Majorana polarization as a function of strain for a graphene nanostrip with proximity-induced superconductivity. For each strain value, the Bogoliubov–de Gennes (BdG) Hamiltonian is constructed, diagonalized using sparse shift-invert methods, and the Majorana polarization is evaluated. Independent strain values are distributed across multiple CPU cores using Python's `multiprocessing` module to reduce computation time. 
 
 ---
 
@@ -18,7 +18,7 @@ This script computes the evolution of the low-energy spectrum and Majorana polar
 3. Compute the low-energy eigenvalues for each strain value.
 4. Evaluate the left/right and up/down Majorana polarization.
 5. Save the eigenvalues, polarization, and disorder profile as NumPy (`.npz`) files.
-6. Plot the strain dependence of the calculated quantities using `plot_for_strain.py`. :contentReference[oaicite:1]{index=1}
+6. Plot the strain dependence of the calculated quantities using `plot_for_strain.py`.
 
 ---
 
@@ -73,7 +73,7 @@ The program will
 - generate a single disorder realization,
 - diagonalize the BdG Hamiltonian for every strain value,
 - compute the Majorana polarization,
-- save all computed quantities as `.npz` files. :contentReference[oaicite:2]{index=2}
+- save all computed quantities as `.npz` files.
 
 ---
 
@@ -91,7 +91,7 @@ The following files are generated automatically.
 
 # Parallel Execution
 
-The calculations for different strain values are independent. The script distributes these computations across multiple CPU cores using `multiprocessing.Pool`, while sharing the parameterized Kwant system between worker processes to improve computational efficiency. :contentReference[oaicite:3]{index=3}
+The calculations for different strain values are independent. The script distributes these computations across multiple CPU cores using `multiprocessing.Pool`, while sharing the parameterized Kwant system between worker processes to improve computational efficiency. 
 
 ---
 
