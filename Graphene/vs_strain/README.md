@@ -37,7 +37,7 @@ All user-defined parameters are contained in `parameters.py`.
 | `strip` | Graphene nanostrip geometry (`"armchair"` or `"zigzag"`). |
 
 
-#@ Magnetic Field
+## Magnetic Field
 
 The magnetic field should be applied along the longitudinal direction of the nanostrip.
 
