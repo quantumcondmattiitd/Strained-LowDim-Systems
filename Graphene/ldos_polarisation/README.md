@@ -13,14 +13,34 @@ This repository contains the implementation used to investigate the effects of s
 
 # Repository Structure
 
+The repository consists of one main notebook that reproduces the results and a set of supporting Python modules.
+
+## Main File
+
 ```text
-.
-├── preview_pol_ldos.ipynb                 # Example workflow
-├── function_defining_kwant_syst.py        # Graphene system and BdG Hamiltonian construction
-├── functions_for_calculating_pol_ldos.py  # Polarization and LDOS calculations
-├── functions_for_plotting.py              # Visualization routines
-└── README.md
+preview_pol_ldos.ipynb
 ```
+
+- Main notebook to run the simulations.
+- Calls the respective supporting functions from modules in the branch to define a Kwant system, compute polarization, LDOS and plot the LDOS (as presented in the manuscript)
+
+## Supporting Modules
+
+```text
+function_defining_kwant_syst.py
+functions_for_calculating_pol_ldos.py
+functions_for_plotting.py
+```
+
+- **function_defining_kwant_syst.py** – Constructs the graphene lattice using Kwant, builds BdG Hamiltonian for a strip type.
+- **functions_for_calculating_pol_ldos.py** – Computes the majorana polarization and local density of states (LDOS).
+- **functions_for_plotting.py** – Contains plotting and visualization routines used throughout the notebook.
+
+```text
+README.md
+```
+
+- Documentation describing installation, repository structure, and usage.
 
 ---
 
@@ -40,17 +60,17 @@ The code was developed in **Python 3** and requires the following packages:
 
 The simulation consists of the following steps:
 
-1. Define the physical and simulation parameters.
-2. Construct the strained/disordered graphene nanostrip.
+1. Define the physical parameters.
+2. construct graphene lattice system and hamiltonian 
 3. Diagonalize the BdG Hamiltonian.
 4. Compute the band gap, Majorana mode splitting, polarization, and LDOS.
 5. Visualize the results.
 
 ---
+# 1. Define the Graphene lattice using Kwant for particular parameters
+Before constructing the lattice, the simulation parameters are set. The simulation parameters are specified in the main notebook, 'preview_pol_ldos.ipynb'.
 
-# 1. Define Physical Parameters
-
-## Fixed Parameters
+## a). Fixed Parameters
 
 These parameters define the Hamiltonian and are kept fixed throughout the calculations unless otherwise stated.
 
@@ -80,9 +100,9 @@ vmax = 2.2
 
 ---
 
-# 2. Choose Simulation Parameters
+# b). Varying Parameters
 
-## Strip Geometry
+## i). Strip Geometry
 
 Select the graphene nanostrip orientation.
 
@@ -99,7 +119,7 @@ Available options:
 
 ---
 
-## Zeeman Field
+## ii). Zeeman Field
 
 The Zeeman field is specified by its Cartesian components
 
@@ -124,29 +144,45 @@ Bx, By, Bz = 0.0, 0.8 * t0, 0.0
 
 ---
 
-## Disorder
+## iii). Disorder
+
+The disorder potential is controlled through
 
 ```python
 Nd = 20
 seed_dis = 4
 ```
 
-where
+where `Nd` specifies the number of randomly distributed impurity centers and `seed_dis` specifies the random seed used to generate the disorder realization. The default calculations in this work use **20 impurity centers** (`Nd = 20`).
 
-- `Nd` specifies the number of randomly distributed impurity centers.
-- `seed_dis` fixes the random disorder realization.
+The code provides two options for constructing the disorder configuration:
 
-The default calculations use **20 impurity centers**. Changing `seed_dis` generates a different disorder realization while keeping all other parameters unchanged.
+```python
+disorder_conf = "random"
+# or
+disorder_conf = "manuscript"
+```
 
-To disable disorder,
+If `disorder_conf = "random"`, the disorder is generated using the specified values of `Nd` and `seed_dis`. Changing `seed_dis` produces a different disorder realization while keeping all other simulation parameters unchanged. Users can save any generated realization for future use to ensure reproducibility.
+
+If `disorder_conf = "manuscript"`, the exact disorder configuration used to generate a figure in the manuscript is loaded from the corresponding file
+
+```python
+flag_disorder_conf = 6      # e.g. 6, 7, 12, 15, ...
+```
+
+which loads the file `disorder_fig6.npz` (or the corresponding figure number). The disorder values are assigned by matching the physical lattice coordinates rather than the site ordering, ensuring that the published results are reproduced exactly irrespective of differences in the ordering of `syst.sites()` across different Python or Kwant environments.
+
+To perform calculations without disorder, simply set
 
 ```python
 Nd = 0
 ```
 
----
+In this case, no disorder configuration is generated or loaded, and the parameter `disorder_conf` is ignored.
 
-## Strain
+
+## iv). Strain
 
 ```python
 strain = 2.5e-4
@@ -172,7 +208,7 @@ direction = "qx"
 
 ---
 
-# 3. Define the Graphene Geometry
+## v). Define the Graphene Geometry
 
 The geometry is automatically selected according to the strip orientation.
 
@@ -197,9 +233,10 @@ x_max, y_max = L_size, W_size
 
 ---
 
-# Running the Simulation
 
-## 1. Construct the System
+# 2. Construct the System
+
+The notebook then calls 'build_system()' in module 'function_defining_kwant_syst.py' to construct the tight-binding graphene system for the chosen parameters (which are also passed as arguments in the function). 
 
 Build the graphene nanostrip and BdG Hamiltonian using
 
@@ -222,7 +259,7 @@ This function
 
 ---
 
-## 2. Diagonalize the Hamiltonian
+# 3. Diagonalize the Hamiltonian
 
 ```python
 evals, evecs = np.linalg.eigh(hamiltonian)
@@ -232,9 +269,11 @@ This computes all eigenvalues and eigenvectors of the BdG Hamiltonian.
 
 ---
 
-## 3. Compute the Band Gap
+# 4. Compute the band gap, Majorana mode splitting, polarization, and LDOS.
 
-The eigenvalues closest to zero energy are used to calculate the bulk band gap and Majorana mode splitting.
+Once the tight-binding hamiltonian is constructed and known, do: 
+
+## i). The eigenvalues closest to zero energy are used to calculate the bulk band gap and Majorana mode splitting.
 
 ```python
 i0 = len(evals) // 2
@@ -245,7 +284,7 @@ mode_splitting = evals[i0] - evals[i0 - 1]
 
 ---
 
-## 4. Compute Spatial Polarization
+## ii). Compute Spatial Majorana Polarization
 
 First determine the geometric centre of the nanostrip.
 
@@ -258,7 +297,7 @@ xhalf = (xs.min() + xs.max()) / 2
 yhalf = (ys.min() + ys.max()) / 2
 ```
 
-### Upper–Lower Polarization
+### a). Upper–Lower Polarization
 
 ```python
 up, down = polarization_region(
@@ -269,7 +308,7 @@ up, down = polarization_region(
 )
 ```
 
-### Left–Right Polarization
+### b).  Left–Right Polarization
 
 ```python
 left, right = polarization_region(
@@ -289,7 +328,7 @@ region_type="left_right"
 
 ---
 
-## 5. Compute the Local Density of States
+## iii). Compute the Local Density of States
 
 The LDOS is calculated by summing the contributions of eigenstates within a chosen energy window around zero energy.
 
@@ -309,7 +348,7 @@ xs, ys, density_values = local_density_of_states(
 
 ---
 
-## 6. Visualize the Results
+# 5. Visualize the results.
 
 ```python
 plot_ldos(
@@ -350,7 +389,7 @@ Choose simulation parameters
 
 ---
 
-# Main Functions
+# Supporting Functions 
 
 | Function | Purpose |
 |----------|---------|
@@ -363,7 +402,7 @@ Choose simulation parameters
 
 # Reproducibility
 
-The calculations are fully reproducible by fixing the simulation parameters, particularly
+The calculations are fully reproducible by fixing the simulation parameters, in particular
 
 ```python
 seed_dis
@@ -371,7 +410,9 @@ strain
 strip
 ```
 
-The disorder realization is uniquely determined by `seed_dis`. Changing only this parameter produces a different impurity configuration while keeping all remaining physical parameters unchanged.
+For a fixed Python/Kwant environment, the disorder realization is uniquely determined by `seed_dis`. However, the internal ordering of lattice sites generated by Kwant may differ across Python versions, Kwant versions, or computing environments. Consequently, regenerating the disorder using only `seed_dis` may not reproduce the exact physical disorder configuration used in the manuscript.
+
+To ensure exact reproducibility, it is recommended to save the generated disorder configuration (`.npz` file) and reload it in subsequent calculations. The code assigns the disorder by matching the physical lattice coordinates rather than the internal site ordering, ensuring that the same disorder realization is reproduced across different systems and software environments.
 
 ---
 
