@@ -7,29 +7,28 @@ Shubhanshu Karoliya, Ekta, and Gargee Sharma,
 disordered superconductor-semiconductor heterostructures",
 arXiv:2605.11066v1 (2026).
 
-This script computes the evolution of the low-energy spectrum and Majorana polarization as a function of strain for a graphene nanostrip with proximity-induced superconductivity. For each strain value, the Bogoliubov–de Gennes (BdG) Hamiltonian is constructed, diagonalized using sparse shift-invert methods, and the Majorana polarization is evaluated. Independent strain values are distributed across multiple CPU cores using Python's `multiprocessing` module to reduce computation time. 
+This script computes the evolution of the low-energy spectrum and Majorana polarization as a function of strain for a graphene nanostrip with proximity-induced superconductivity. For each strain value, the Bogoliubov–de Gennes (BdG) Hamiltonian is constructed and exactly diagonalized, and the Majorana polarization is evaluated. Independent strain values are distributed across multiple CPU cores using Python's `multiprocessing` module to reduce computation time. The simulations can also be executed on high-performance computing (HPC) clusters for improved computational efficiency. The results presented in the manuscript were obtained using the IIT Delhi High Performance Computing (HPC) facility, which is acknowledged in the manuscript.
 
 ---
 
 # Workflow
 
-1. Define all simulation parameters in `parameters.py`.
-2. Construct a parameterized graphene nanostrip with a single disorder realization.
-3. Compute the low-energy eigenvalues for each strain value.
-4. Evaluate the left/right and up/down Majorana polarization.
-5. Save the eigenvalues, polarization, and disorder profile as NumPy (`.npz`) files.
-6. Plot the strain dependence of the calculated quantities using `plot_for_strain.py`.
+1. Define all varying simulation parameters in `parameters.py`.
+2. Run `parallel_code_for_strain.py` to obtain (`.npz`) polarization and spectral data for the chosen strain range.
+3. Run `plot_vs_strain.py` to obtain the strain dependence figues. 
 
 ---
 
-# Simulation Parameters
+# 1.  Simulation Parameters
 
 All user-defined parameters are contained in `parameters.py`.
 
 | Parameter | Description |
 |-----------|-------------|
 | `Nd` | Number of impurity centers. Set `Nd = 0` to disable disorder. |
-| `seed_dis` | Random seed defining the disorder realization. |
+| `disorder_conf` | 'random' or 'manuscript' disorder configuration
+| `flag_disorder_conf` | Manuscript figure to reproduce e.g. 6, 7, 12, etc.
+| `seed_dis` | Seed defining the disorder realization for `random` configuration|
 | `mu` | Chemical potential. |
 | `s1`, `s2` | Initial and final strain values. |
 | `number` | Number of strain points between `s1` and `s2`. |
@@ -37,9 +36,8 @@ All user-defined parameters are contained in `parameters.py`.
 | `Bx`, `By`, `Bz` | Zeeman field components. |
 | `strip` | Graphene nanostrip geometry (`"armchair"` or `"zigzag"`). |
 
----
 
-# Magnetic Field
+#@ Magnetic Field
 
 The magnetic field should be applied along the longitudinal direction of the nanostrip.
 
@@ -48,7 +46,7 @@ The magnetic field should be applied along the longitudinal direction of the nan
 
 ---
 
-# Available Strain Profiles
+## Available Strain Profiles
 
 | Direction | Description |
 |-----------|-------------|
@@ -59,7 +57,7 @@ The magnetic field should be applied along the longitudinal direction of the nan
 
 ---
 
-# Running the Code
+# 2. Running the Code
 
 After selecting the desired parameters, execute
 
@@ -74,10 +72,11 @@ The program will
 - diagonalize the BdG Hamiltonian for every strain value,
 - compute the Majorana polarization,
 - save all computed quantities as `.npz` files.
+- This could be done either on the local computer or cluster to improve the computation time. 
 
 ---
 
-# Output Files
+## Output Files
 
 The following files are generated automatically.
 
@@ -88,6 +87,15 @@ The following files are generated automatically.
 | `pol_l_r_u_d_<seed>_<direction>_B<B>_mu<mu>_<strip>.npz` | Left, right, upper, and lower Majorana polarization together with the strain array. |
 
 ---
+# 3. Plotting the Results
+
+The evolution of the low-energy spectrum and the derived physical quantities, including the **band gap**, **absolute Majorana polarization**, and **Majorana mode splitting**, can be visualized using the script
+
+```text
+plot_vs_strain.py
+```
+
+The script reads the simulation parameters together with the corresponding stored data (`.npz` files) generated during the calculations and reproduces the figures. Since the computed quantities are stored in these data files, the plots can be regenerated at any time without repeating the computationally expensive diagonalization of the Hamiltonian.
 
 # Parallel Execution
 
@@ -101,6 +109,7 @@ The calculations are fully reproducible by fixing
 
 ```python
 seed_dis
+disorder_conf
 Nd
 mu
 direction
@@ -109,7 +118,7 @@ strip
 s1, s2, number
 ```
 
-Changing only `seed_dis` generates a different disorder realization while keeping all physical parameters unchanged.
+Changing only `seed_dis` generates a different disorder realization while keeping all physical parameters unchanged(for a fixed kernel).
 
 ---
 
@@ -118,10 +127,10 @@ Changing only `seed_dis` generates a different disorder realization while keepin
 - The parameterized Kwant system is constructed only once, and strain is introduced dynamically through parameterized hopping functions.
 - Sparse shift-invert diagonalization is used to efficiently compute the low-energy spectrum near zero energy.
 - The generated `.npz` files can be directly used by `plot_for_strain.py` to visualize the strain dependence of the band gap, Majorana mode splitting, and polarization.
-- Large strain sweeps (e.g., `np.linspace(1e-4, 9e-4, 500)`) are computationally demanding in terms of both CPU time and memory. The calculations reported in this work were performed on the **IIT Delhi High Performance Computing (HPC) cluster**. While the code can be executed on a personal computer with sufficient computational resources, an HPC cluster or a high-performance multi-core workstation is recommended for large-scale simulations.
+- Large strain sweeps (e.g., `np.linspace(1e-4, 9e-4, 800)`) are computationally demanding in terms of both CPU time and memory. The calculations reported in this work were performed on the **IIT Delhi High Performance Computing (HPC) cluster**. While the code can be executed on a personal computer with sufficient computational resources, an HPC cluster or a high-performance multi-core workstation is recommended for large-scale simulations.
 - # Precautions
 
-Before running `plot_for_strain.py`, ensure that the data files correspond to the same simulation parameters.
+Before running `plot_vs_strain.py`, ensure that the data files correspond to the same simulation parameters.
 
 - The plotting script expects the `.npz` files generated by the strain simulation script.
 - Do not modify the automatically generated filenames.
