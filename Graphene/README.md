@@ -54,21 +54,43 @@ Additional implementation details and execution instructions are available in th
 
 ---
 
-## Installation
+# Installation
 
-It is recommended to create a virtual environment and install the required packages:
+It is recommended to run the code inside a Python virtual environment to avoid dependency conflicts. This applies to both local machines and HPC clusters.
+
+## Create a virtual environment
+
+```bash
+python -m venv kwant_env
+```
+
+## Activate the virtual environment
+
+### Windows
+
+```bash
+kwant_env\Scripts\activate
+```
+
+### Linux/macOS/HPC cluster
+
+```bash
+source kwant_env/bin/activate
+```
+
+## Install the required packages
 
 ```bash
 pip install numpy scipy matplotlib kwant
 ```
 
-The code also uses the following Python standard library modules, which are included with Python:
+The code also uses the following Python standard library modules, which are included with Python and do not require separate installation:
 
 - `math`
 - `os`
 - `multiprocessing`
 
-Install the required packages before running the simulations.
+> **Note:** If running the code on an HPC cluster, activate the virtual environment (or create an equivalent environment) and install the above packages before executing the simulation scripts.
 
 ## SUGGESTED CITATION
 
