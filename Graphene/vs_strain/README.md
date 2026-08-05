@@ -68,7 +68,7 @@ python <parallel_code_for_strain>.py
 The program will
 
 - construct the parameterized graphene nanostrip,
-- generate a single disorder realization,
+- generate a single disorder realization/read the disorder configuration for the manuscript figure (using parameters: disorder_conf, fig_no)
 - diagonalize the BdG Hamiltonian for every strain value,
 - compute the Majorana polarization,
 - save all computed quantities as `.npz` files.
