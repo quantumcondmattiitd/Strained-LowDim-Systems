@@ -25,7 +25,9 @@ Bx, By, Bz  = 0.60, 0.0, 0.0
 strip = 'zigzag' #armchair or zigzag
 if strip == 'zigzag' : B = By  
 else : B = Bx
-
+flag_dis = "yes" # yes or no
+disorder_conf = "random" #random or manuscript
+fig_no = 7
 ''' 
     Strain profiles
     Linearly varying from one end(x/y) : qx/qy
