@@ -306,7 +306,7 @@ def build_system_parameterized():
 #=================================================
 # Vectorized Polarisation
 #=================================================
-def compute_polarizations_vectorized(evals, evecs, idx1, idx2, delta_val, omega=0.0):
+def compute_polarizations_vectorized(evals, evecs, idx1, idx2, delta_val, omega=1e-6):
     total_sites = evecs.shape[0] // 4
     k_states = evals.shape[0]
     
