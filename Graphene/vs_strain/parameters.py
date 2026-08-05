@@ -8,7 +8,7 @@ This module contains all the varying parameters one can put to obtain the variat
     Bx, By, Bz : magnetic field 
     strip : chose armchair or zigzag 
     flag_dis : Put "yes" to consider disorder & "no" to disable disorder 
-    disorder_conf : Choose "random" for any any random disorder or "manuscript" to generate manuscript figures
+    disorder_conf : Choose "random" for any new random disorder or "manuscript" to generate manuscript figures
     fig_no : Choose "fig_no" if disorder_conf is chosen as "manuscript" to reproduce the manuscript figure
     
 Running this returns files of type:
