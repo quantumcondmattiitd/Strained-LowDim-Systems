@@ -64,7 +64,7 @@ os.environ["OMP_NUM_THREADS"] = "1"
 #=================================================
 # Variables
 #=================================================
-from parameters import Nd, seed_dis, s1, s2, number, direction, Bx, By, Bz , mu, strip, B
+from parameters import Nd, seed_dis, s1, s2, number, direction, Bx, By, Bz , mu, strip, B, flag_dis, disorder_conf, fig_no
 strain_array = np.linspace(s1, s2, number)
 flag_str = 'yes'
 
@@ -240,14 +240,61 @@ def build_system_parameterized():
     H_onsite_base = onsite_matrix()
     syst[A.shape(rec_shape, seed)] = H_onsite_base
     syst[B.shape(rec_shape, seed)] = H_onsite_base
+    if flag_dis == "yes":
+        if disorder_conf == "random":
+
+            d_array = exponential_impurity_disorder(
+                        syst,
+                        Nd,
+                        lambda_decay,
+                        V0,
+                        seed=seed_dis
+                    )
+            for k, site in enumerate(syst.sites()):
+                        disorder = d_array[k, 2]
+                        syst[site] = syst[site] + disorder * tau_z  
+        if disorder_conf == "manuscript":
+
+            data = np.load(f"disorder_fig{fig_no}.npz")
+            if strip == "armchair":
+                    array_name = "arr_0"
+            if strip == "zigzag":
+                    array_name = "disorder"
+            
+            d_array = data[array_name]      # columns: x, y, disorder
+
+            # Create lookup table: (x,y) -> disorder
+            disorder_dict = {
+                (round(x, 12), round(y, 12)): V
+                for x, y, V in d_array
+            }
+            assigned = 0
+            
+            for site in syst.sites():
     
-    d_array = exponential_impurity_disorder(syst, Nd, lambda_decay, V0, seed=seed_dis)
+                key = (
+                    round(site.pos[0], 12),
+                    round(site.pos[1], 12)
+                )
+    
+                if key not in disorder_dict:
+                    raise RuntimeError(
+                        f"Site at {site.pos} not found in disorder file."
+                    )
+    
+                syst[site] = syst[site] + disorder_dict[key] * tau_z
+                assigned += 1
+    
+            if assigned != len(d_array):
+                raise RuntimeError(
+                    f"Assigned {assigned} sites but disorder file contains {len(d_array)} points."
+                )
+    
+            print(f"Successfully assigned disorder to {assigned} sites.")
 
-    # Impose disorder once; onsite remains constant
-    for k, site in enumerate(syst.sites()):
-        disorder = d_array[k, 2]
-        syst[site] = H_onsite_base + disorder * tau_z
-
+    if flag_dis == "no":
+        no_of_sites = len(syst.sites())
+        d_array = np.zeros((no_of_sites, 3))
     # Bind param functions so system dynamically adjusts to strain values
     syst[kwant.builder.HoppingKind((0,0), A, B)] = hop_00
     syst[kwant.builder.HoppingKind((1,0), A, B)] = hop_10
