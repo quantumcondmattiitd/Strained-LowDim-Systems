@@ -21,8 +21,6 @@ The implementation follows the nearest-neighbour tight-binding model
 and returns both the finalized Kwant system and its Hamiltonian matrix.
 """
 
-
-
 import kwant # type: ignore 
 import numpy as np # type: ignore
 import math
@@ -232,7 +230,7 @@ def exponential_impurity_disorder(syst, Nd, lambda_decay, V0, seed):
 
 def build_system(Nd, lambda_decay, V0, seed_dis, flag_str, 
                  direction, L_size, W_size, x_min, y_min, x_max, 
-                 y_max,mu, Bx, By, Bz, delta, t0, alpha, strain, beta ):    
+                 y_max,mu, Bx, By, Bz, delta, t0, alpha, strain, beta, strip, flag_dis, disorder_conf, fig_no ):    
     '''
     Construct the graphene superconducting heterostructure.
 
@@ -297,20 +295,62 @@ def build_system(Nd, lambda_decay, V0, seed_dis, flag_str,
     seed = (1,1) #Takes the random seed point and from there starts to create further lattice points enclosed in a rectangular region such that the no of lattice points are Ld
     syst[A.shape(rec_shape, seed)] = onsite_matrix(mu, Bx, By, Bz, delta)
     syst[B.shape(rec_shape, seed)] = onsite_matrix(mu, Bx, By, Bz, delta)
+
+    if flag_dis == "yes":
+        if disorder_conf == "random":
+
+            d_array = exponential_impurity_disorder(
+                        syst,
+                        Nd,
+                        lambda_decay,
+                        V0,
+                        seed=seed_dis
+                    )
+            for k, site in enumerate(syst.sites()):
+                        disorder = d_array[k, 2]
+                        syst[site] = syst[site] + disorder * tau_z  
+        if disorder_conf == "manuscript":
+
+            data = np.load(f"disorder_fig{fig_no}.npz")
+            if strip == "armchair":
+                    array_name = "arr_0"
+            if strip == "zigzag":
+                    array_name = "disorder"
+            
+            d_array = data[array_name]      # columns: x, y, disorder
+
+            # Create lookup table: (x,y) -> disorder
+            disorder_dict = {
+                (round(x, 12), round(y, 12)): V
+                for x, y, V in d_array
+            }
+            assigned = 0
+            
+            for site in syst.sites():
     
-    d_array = exponential_impurity_disorder(
-                syst,
-                Nd,
-                lambda_decay,
-                V0,
-                seed=seed_dis
-            )
-    # data = np.load(f"disorder_112.npz")
-    # d_array = data['disorder']
+                key = (
+                    round(site.pos[0], 12),
+                    round(site.pos[1], 12)
+                )
     
-    for k, site in enumerate(syst.sites()):
-            disorder = d_array[k, 2]
-            syst[site] = syst[site] + disorder * tau_z
+                if key not in disorder_dict:
+                    raise RuntimeError(
+                        f"Site at {site.pos} not found in disorder file."
+                    )
+    
+                syst[site] = syst[site] + disorder_dict[key] * tau_z
+                assigned += 1
+    
+            if assigned != len(d_array):
+                raise RuntimeError(
+                    f"Assigned {assigned} sites but disorder file contains {len(d_array)} points."
+                )
+    
+            print(f"Successfully assigned disorder to {assigned} sites.")
+
+    if flag_dis == "no":
+        no_of_sites = len(syst.sites())
+        d_array = np.zeros((no_of_sites, 3))
 
     syst[kwant.builder.HoppingKind((0,0), A, B)] = \
             lambda s1, s2: hop_matrix(site1=s1, site2= s2, dvec=(ax, ay), direction=direction, flag=flag_str, t0=t0, alpha=alpha, strain=strain, x_min=x_min, x_max=x_max, y_min=y_min, y_max=y_max, beta=beta)
@@ -323,4 +363,3 @@ def build_system(Nd, lambda_decay, V0, seed_dis, flag_str,
     hamiltonian = final_syst.hamiltonian_submatrix()
     
     return final_syst, hamiltonian, d_array
-
