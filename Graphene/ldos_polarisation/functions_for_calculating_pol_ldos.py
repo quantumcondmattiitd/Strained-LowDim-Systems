@@ -130,4 +130,3 @@ def local_density_of_states(evals, evecs, syst, i0, delta, window):
         ldos += prob * weight
 
     return xs, ys, ldos
-
