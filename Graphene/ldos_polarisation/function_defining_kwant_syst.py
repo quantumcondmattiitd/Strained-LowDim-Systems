@@ -27,6 +27,25 @@ import math
 from scipy.stats import truncnorm # type: ignore
 
 
+def physical_coordinate(N, L):
+    '''Provides the physical co-ordinates for chosen N & L in which 
+    kwant generates the lattice : Refer to Fig1(II - A) in manuscript
+    for the description about unit cells as well as how N & L are defined.'''
+    
+    x_min, y_min = 1, 0
+    if L == 2:
+        x = 5
+    if L > 2:
+        L_prime = L- 2
+        x = L_prime* 3 + 5 
+    if N == 2:
+        y = np.sqrt(3)/2
+    if N> 2:
+        y = (N-1)*np.sqrt(3)/2
+    x += x_min +0.2
+    y += y_min + 0.2
+    return x, y 
+
 def onsite_matrix(mu, Bx, By, Bz, delta):
     '''Construct the onsite Bogoliubov-de Gennes (BdG) Hamiltonian.
 
@@ -311,7 +330,7 @@ def build_system(Nd, lambda_decay, V0, seed_dis, flag_str,
                         syst[site] = syst[site] + disorder * tau_z  
         if disorder_conf == "manuscript":
 
-            data = np.load(f"disorder_fig{fig_no}.npz")
+            data = np.load(f"disorder_fig{fig_no}_ldos.npz")
             if strip == "armchair":
                     array_name = "arr_0"
             if strip == "zigzag":
