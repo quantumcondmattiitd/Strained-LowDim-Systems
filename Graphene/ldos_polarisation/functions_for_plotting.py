@@ -57,7 +57,7 @@ def plot_ldos(xs, ys, density_values, Bx, By, Bz, mu, strain,
         figsize = (10, 3)
         aspect = "equal"
         extent = [yg[0], yg[-1], xg[0], xg[-1]]
-        cmap_max = (12, 0, 0)
+        cmap_max = (10, 0, 0)
         text_y = 1.02
         vmax = 1
 
@@ -116,51 +116,75 @@ def plot_ldos(xs, ys, density_values, Bx, By, Bz, mu, strain,
     plt.show()
 
 
-def plot_disorder(disorder, seed_dis):
+def plot_disorder(disorder, seed_dis, strip):
     x = disorder[:, 0]
     y = disorder[:, 1]
     V = disorder[:, 2]
 
-    scale_factor = 1
-    x_vis = x
+    if strip == "armchair":
+        scale_factor = 1
+        x_vis = x
 
-    fig, ax = plt.subplots(figsize=(10, 1.8), dpi=100)
+        fig, ax = plt.subplots(figsize=(10, 1.2), dpi=100)
+        vmax = np.max(np.abs(V))
+        cont = ax.tricontourf(
+            x_vis, y, V,
+            levels=200,
+            cmap="hot",
+            vmin=-vmax,
+            vmax=vmax
+        )
 
-    vmax = np.max(np.abs(V))
 
-    cont = ax.tricontourf(
-        x_vis, y, V,
-        levels=200,
-        cmap="hot",
-        vmin=-vmax,
-        vmax=vmax
-    )
+        # ---- Seed label ----
+        ax.text(
+            0.5, 1.15,
+            rf"$seed = {seed_dis}$",
+            transform=ax.transAxes,
+            ha="center",
+            va="bottom",
+            fontsize=12
+        )
 
-    # ---- Colorbar (manual axis) ----
-    cbar = fig.colorbar(
-        cont,
-        ax=ax,
-        orientation='horizontal',
-        pad=0.35,
-        aspect=30
-    )
+        ax.set_aspect('auto')
+        ax.axis("off")
 
-    cbar.set_label("Disorder strength")
-    cbar.set_ticks(np.linspace(-vmax, vmax, 5))   # fewer ticks
+        plt.tight_layout()
+        plt.show()
 
-    # ---- Seed label ----
-    ax.text(
-        0.5, 1.15,
-        rf"$seed = {seed_dis}$",
-        transform=ax.transAxes,
-        ha="center",
-        va="bottom",
-        fontsize=12
-    )
+    if strip == "zigzag":
+        Nx, Ny = 200, 600   # resolution (increase for smoother)
 
-    ax.set_aspect('auto')
-    ax.axis("off")
+        xi = np.linspace(np.min(x), np.max(x), Nx)
+        yi = np.linspace(np.min(y), np.max(y), Ny)
 
-    plt.tight_layout()
-    plt.show()
+        Xi, Yi = np.meshgrid(xi, yi)
 
+        # Interpolate disorder onto grid
+        Vi = griddata((x, y), V, (Xi, Yi), method='cubic')
+
+        # Fill NaNs (important for edges)
+        Vi = np.nan_to_num(Vi, nan=0.0)
+
+       
+        # --- rotate by 90 degrees ---
+        fig, ax = plt.subplots(figsize=(10, 1.2), dpi=120)
+
+        vmax = np.max(np.abs(V))
+
+        im = ax.imshow(
+            Vi.T,   # transpose rotates the field
+            extent=[y.min(), y.max(), x.min(), x.max()],  # swap axes
+            origin='lower',
+            cmap='hot',
+            vmin=-vmax,
+            vmax=vmax,
+            aspect='auto'
+        )
+
+
+        ax.set_xticks([])
+        ax.set_yticks([])
+
+        plt.tight_layout()
+        plt.show()
