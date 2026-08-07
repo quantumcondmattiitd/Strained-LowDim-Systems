@@ -13,15 +13,15 @@ This repository contains the implementation used to investigate the effects of s
 
 # Repository Structure
 
-The repository consists of one main notebook that reproduces the results and a set of supporting Python modules.
+The repository consists of one main file that reproduces the results and a set of supporting Python modules.
 
 ## Main File
 
 ```text
-preview_pol_ldos.ipynb
+preview_pol_ldos.py
 ```
 
-- Main notebook to run the simulations.
+- Main python file to run the simulations.
 - Calls the respective supporting functions from modules in the branch to define a Kwant system, compute polarization, LDOS and plot the LDOS (as presented in the manuscript)
 
 ## Supporting Modules
@@ -104,20 +104,14 @@ vmax = 2.2
 
 ## i). Strip Geometry
 
-Select the graphene nanostrip orientation.
+As mentioned in the manuscript, we have chosen two types of strips such that number of lattice points (2*N*L) are same for both kind of strips:
 
 ```python
-strip = "armchair"
+N, L = 171, 3      # Zigzag long edges - zigzag strip
+N, L = 3, 171      # Armchair long edges - armchair strip
+strip = "armchair" # Select "armchair" or "zigzag" based on the N & L
 ```
-
-Available options:
-
-```python
-"armchair"
-"zigzag"
-```
-
----
+To create strip with any specific number of unit cells, once can arbitrarily choose N & L. Make sure to select strip parameter based on which edge is longer in length. 
 
 ## ii). Zeeman Field
 
@@ -210,24 +204,17 @@ direction = "qx"
 
 ## v). Define the Graphene Geometry
 
-The geometry is automatically selected according to the strip orientation.
+The geometry and physical co-ordinates are selected according to the chosen N and L. A predefined function is used to create the box size based on provided unit cells. Please refer to the function "build_system()" in function_definining_kwant_system to see the selected basis-vectors and the selected unit cells consisting of two sublattice A and B. 
 
 ```python
-if strip == "armchair":
-    L_size = 513
-    W_size = 2.5
-
-if strip == "zigzag":
-    L_size = 9
-    W_size = 148
+    from function_defining_kwant_system import physical_coordinate(N, L) 
+    L_size , W_size = physical_coordinate(N, L)
 ```
 
-These dimensions correspond to approximately the same number of lattice sites for both edge terminations.
-
-The simulation boundaries are
+The simulation boundaries are chosen with x_min = 1 to avoid obtaining negative co-ordinate due to point size effects of lattice points. 
 
 ```python
-x_min, y_min = 1, 0
+x_min, y_min = 1, 0 
 x_max, y_max = L_size, W_size
 ```
 
@@ -245,7 +232,8 @@ syst, hamiltonian, d_array = build_system(
     Nd, lambda_decay, V0, seed_dis, flag_str,
     direction, L_size, W_size, x_min, y_min,
     x_max, y_max, mu, Bx, By, Bz, delta, t0, alpha,
-    strain, beta
+    strain, beta, strip=strip, flag_dis=flag_dis,
+    disorder_conf= disorder_conf, fig_no = fig_no 
 )
 ```
 
@@ -418,8 +406,8 @@ To ensure exact reproducibility, it is recommended to save the generated disorde
 
 # Notes
 
-- Both armchair and zigzag graphene nanostrips are supported.
-- Strain can be enabled or disabled using `flag_str`.
+- Both armchair and zigzag graphene nanostrips are supported for any arbitrary number of N and L.
+- Strain and disorder can be enabled or disabled using `flag_str` and `flag_dis`.
 - Different strain profiles can be selected through the `direction` parameter.
 - The notebook `preview_pol_ldos.ipynb` demonstrates the complete simulation workflow.
 - Each Python module contains detailed docstrings and inline comments describing the available functions and their arguments.
