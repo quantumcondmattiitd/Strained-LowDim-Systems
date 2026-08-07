@@ -68,7 +68,7 @@ The simulation consists of the following steps:
 
 ---
 # 1. Define the Graphene lattice using Kwant for particular parameters
-Before constructing the lattice, the simulation parameters are set. The simulation parameters are specified in the main notebook, 'preview_pol_ldos.ipynb'.
+Before constructing the lattice, the simulation parameters are set. The simulation parameters are specified in the main file, 'preview_pol_ldos.py'.
 
 ## a). Fixed Parameters
 
@@ -109,9 +109,9 @@ As mentioned in the manuscript, we have chosen two types of strips such that num
 ```python
 N, L = 171, 3      # Zigzag long edges - zigzag strip
 N, L = 3, 171      # Armchair long edges - armchair strip
-strip = "armchair" # Select "armchair" or "zigzag" based on the N & L
+strip = "armchair" # Select "armchair" or "zigzag" based on longer edge the N & L
 ```
-To create strip with any specific number of unit cells, once can arbitrarily choose N & L. Make sure to select strip parameter based on which edge is longer in length. 
+To create strip with any specific number of unit cells, one can arbitrarily choose N & L. Make sure to select strip parameter based on which edge is longer in length. 
 
 ## ii). Zeeman Field
 
@@ -162,7 +162,7 @@ If `disorder_conf = "random"`, the disorder is generated using the specified val
 If `disorder_conf = "manuscript"`, the exact disorder configuration used to generate a figure in the manuscript is loaded from the corresponding file
 
 ```python
-flag_disorder_conf = 6      # e.g. 6, 7, 12, 15, ...
+fig_no = 7
 ```
 
 which loads the file `disorder_fig6.npz` (or the corresponding figure number). The disorder values are assigned by matching the physical lattice coordinates rather than the site ordering, ensuring that the published results are reproduced exactly irrespective of differences in the ordering of `syst.sites()` across different Python or Kwant environments.
