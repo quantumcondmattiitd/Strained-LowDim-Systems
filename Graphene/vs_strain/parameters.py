@@ -10,8 +10,9 @@ This module contains all the varying parameters one can put to obtain the variat
     flag_dis : Put "yes" to consider disorder & "no" to disable disorder 
     disorder_conf : Choose "random" for any new random disorder or "manuscript" to generate manuscript figures
     fig_no : Choose "fig_no" if disorder_conf is chosen as "manuscript" to reproduce the manuscript figure
-    
-Running this returns files of type:
+    For armchair : N = 3 and L = 171 (Longer edge is armchair)
+    For zigzag : N = 173 and L = 3 (Longer edge is zigzag)
+ Running this returns files of type:
 
     1. disorder_'seed_dis'.npz : ndarray of 3D which contains the co-ordinates of the respective lattice sites and the disorder 'V' at those points
     2. evals_'seed_dis'_'direction'_bx'value'_mu'value'.npz : contains eigenvalues for the specific chosen parameters
@@ -19,21 +20,21 @@ Running this returns files of type:
 '''
 
 
-Nd = 20
-seed_dis =  4
+Nd = 0
+seed_dis =  0
 mu = 2.0
-s1, s2, number =  1e-5, 4e-5, 4
-direction = "qx"
-Bx, By, Bz  = 0.60, 0.0, 0.0  
+s1, s2, number =  1e-5, 9e-4, 800
+direction = "qy"
+Bx, By, Bz  = 0.00, 0.6, 0.0 
+N, L =171, 3
 strip = 'zigzag' #armchair or zigzag
-if strip == 'zigzag' : B = By  
-else : B = Bx
-flag_dis = "yes" # yes or no
-disorder_conf = "random" #random or manuscript
-fig_no = 7
+if strip == 'zigzag' : b = By  
+else : b = Bx
+flag_dis = "no" # yes or no
+disorder_conf = "manuscript" #random or manuscript
+fig_no = 12
 ''' 
     Strain profiles
     Linearly varying from one end(x/y) : qx/qy
     Linearly varying from centre of strip towards end : both_x/both_y
 '''
-
