@@ -35,6 +35,7 @@ All user-defined parameters are contained in `parameters.py`.
 | `direction` | Strain profile (`qx`, `qy`, `both_x`, `both_y`). |
 | `Bx`, `By`, `Bz` | Zeeman field components. |
 | `strip` | Graphene nanostrip geometry (`"armchair"` or `"zigzag"`). |
+|`N, L`| Unit cell parameters( Refer to fig 1-II(A) in manuscript)
 
 
 ## Magnetic Field
