@@ -64,7 +64,8 @@ os.environ["OMP_NUM_THREADS"] = "1"
 #=================================================
 # Variables
 #=================================================
-from parameters import Nd, seed_dis, s1, s2, number, direction, Bx, By, Bz , mu, strip, B, flag_dis, disorder_conf, fig_no
+from phy_cord import physical_coordinate
+from parameters import Nd, seed_dis, s1, s2, number, direction, Bx, By, Bz , mu, strip, b, flag_dis, disorder_conf, fig_no, N, L
 strain_array = np.linspace(s1, s2, number)
 flag_str = 'yes'
 
@@ -78,15 +79,12 @@ beta = 3.37
 V0 = 1.0
 lambda_decay = 1.0
 vmax = 2.2
-if strip == 'armchair':
-    L_size, W_size = 513, 2.5        #L->x 
-if strip == 'zigzag':
-    L_size , W_size = 9, 148 
-x_min, y_min = 1, 0
+
+L_size, W_size = physical_coordinate(N, L)
+x_min, y_min = 1, 0 # x_min is chosen 1 for avoiding negative co-ordinates due to finite point effects
 x_max, y_max = L_size, W_size
 length = L_size - x_min
 width = W_size - y_min
- 
 
 #=================================================
 # Multiprocessing Globals
@@ -372,7 +370,7 @@ if __name__ == "__main__":
     syst, disorder_array = build_system_parameterized()
     no_of_sites = len(syst.sites)
     print("Number of lattice points : " , no_of_sites)
-    np.savez(f"disorder_{seed_dis}.npz", disorder=disorder_array)
+    
     # Pre-compute fixed spatial indices once!
     coords = np.array([site.pos for site in syst.sites])
     xs, ys = coords[:, 0], coords[:, 1]
@@ -416,18 +414,19 @@ if __name__ == "__main__":
     # save results
     # ===============================
     np.savez(
-        f"evals_{seed_dis}_{direction}_B{B}_mu{mu}_{strip}.npz",
+        f"evals_{seed_dis}_{direction}_b{b}_mu{mu}_{strip}.npz",
         evals=e_vals,
         strain=strain_array
     )
 
     np.savez(
-        f"pol_l_r_u_d_{seed_dis}_{direction}_B{B}_mu{mu}_{strip}.npz",
+        f"pol_l_r_u_d_{seed_dis}_{direction}_b{b}_mu{mu}_{strip}.npz",
         pol_left=poll,
         pol_right=polr,
         pol_up=polu,
         pol_down=pold,
         strain=strain_array
     )
+    np.savez(f"disorder_{seed_dis}_{direction}_b{b}_mu{mu}_{strip}.npz", disorder=disorder_array)
 
     print(f"Finished and saved results for {seed_dis}_{B}_{direction}.")
