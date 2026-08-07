@@ -30,13 +30,14 @@ Strained-LowDim-Systems/
     │   ├── function_defining_kwant_syst.py
     │   ├── functions_for_calculating_pol_ldos.py
     │   ├── functions_for_plotting.py
-    │   └── preview_pol_ldos.ipynb
+    │   └── preview_pol_ldos.py
     │
     └── vs_strain/
         ├── README.md
         ├── parallel_code_for_strain.py
         ├── parameters.py
         └── plot_vs_strain.py
+        └── phy_cord.py
 
 ```
 ## Code packages
