@@ -27,7 +27,7 @@ All user-defined parameters are contained in `parameters.py`.
 |-----------|-------------|
 | `Nd` | Number of impurity centers. Set `Nd = 0` to disable disorder. |
 | `disorder_conf` | 'random' or 'manuscript' disorder configuration
-| `flag_disorder_conf` | Manuscript figure to reproduce e.g. 6, 7, 12, etc.
+| `flag_disorder_conf` | Manuscript figure to reproduce.
 | `seed_dis` | Seed defining the disorder realization for `random` configuration|
 | `mu` | Chemical potential. |
 | `s1`, `s2` | Initial and final strain values. |
