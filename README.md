@@ -1,3 +1,15 @@
+# Strain and disorder in low-dimensional superconducting systems
+
+This repository contains MATLAB and Python implementations for investigating the effects of strain and disorder on low-energy states in proximitized semiconductor nanowires and graphene nanoribbons.
+
+The numerical calculations accompany the manuscript
+
+**Strain-controlled crossover between Majorana and Andreev bound states in disordered superconductor-semiconductor heterostructures**
+
+Shubhanshu Karoliya, Ekta, and Gargee Sharma
+
+[arXiv:2605.11066](https://arxiv.org/abs/2605.11066)
+
 ## Repository structure
 
 ```text
@@ -5,81 +17,76 @@ Strained-LowDim-Systems/
 │
 ├── README.md
 │
-├── 1DChain/
+├── Nanowires/
 │   ├── README.md
-│   ├── Wavefunction_plot.m
-│   ├── Energy_spectrum_MPOL_plot.m
-│   ├── matrix_H_1Dnanowire.m
-│   ├── paramset.m
-│   ├── VIMP_stored.m
-│   └── VIMP_generate.m
-│
-├── Quasi1D/
-│   ├── README.md
-│   ├── Quasi1Dwire_Wavefunction.m
-│   ├── matrix_H_quasi_1Dnanowire.m
-│   ├── paramsetquasi1D.m
-│   ├── disorderconfigquasi1dny5.m
-│   └── VIMP_generate.m
+│   ├── 1D/
+│   └── Quasi1D/
 │
 └── Graphene/
     ├── README.md
-    │
     ├── ldos_polarisation/
-    │   ├── README.md
-    │   ├── function_defining_kwant_syst.py
-    │   ├── functions_for_calculating_pol_ldos.py
-    │   ├── functions_for_plotting.py
-    │   └── preview_pol_ldos.py
-    │
     └── vs_strain/
-        ├── README.md
-        ├── parallel_code_for_strain.py
-        ├── parameters.py
-        └── plot_vs_strain.py
-        └── phy_cord.py
-
 ```
+
 ## Code packages
 
-### 1DChain
+| System | Language | Source code | Documentation |
+|---|---|---|---|
+| One-dimensional nanowire | MATLAB | [1D](Nanowires/1D/) | [README](Nanowires/README.md) |
+| Quasi-one-dimensional nanowire | MATLAB | [Quasi1D](Nanowires/Quasi1D/) | [README](Nanowires/README.md) |
+| Graphene nanoribbon | Python | [Graphene](Graphene/) | [README](Graphene/README.md) |
 
-The [`1DChain`](1DChain/) directory contains the MATLAB implementation for the strictly one-dimensional semiconductor-superconductor nanowire.
+## 1. Semiconductor nanowires
 
-Detailed instructions are provided in:
+The [Nanowires](Nanowires/) directory contains MATLAB implementations of the Bogoliubov–de Gennes Hamiltonian for one-dimensional and quasi-one-dimensional proximitized semiconductor nanowires with Rashba spin–orbit coupling, Zeeman splitting, and superconducting pairing.
 
-[`1DChain/README.md`](1DChain/README.md)
+The numerical framework supports the investigation of:
 
-### Quasi1D
+- Low-energy excitation spectra and energy splitting.
+- Spatial distributions of low-energy states and Majorana components.
+- Majorana polarization.
+- Clean and disordered systems with stored or generated disorder configurations.
+- Symmetric and asymmetric strain profiles.
+- Strain-induced changes in the band edge, hopping, and Rashba spin–orbit coupling.
 
-The [`Quasi1D`](Quasi1D/) directory contains the MATLAB implementation for the quasi-one-dimensional nanowire formed from five coupled chains.
+The one-dimensional and quasi-one-dimensional implementations are organized into separate directories.
 
-Detailed instructions are provided in:
+- [One-dimensional nanowire](Nanowires/1D/)
+- [Quasi-one-dimensional nanowire](Nanowires/Quasi1D/)
 
-[`Quasi1D/README.md`](Quasi1D/README.md)
+Detailed descriptions of the numerical implementations, input parameters, disorder configurations, strain profiles, simulation procedures, and reproduction of manuscript figures are provided in the [Nanowires documentation](Nanowires/README.md).
 
-### Graphene
+## 2. Graphene nanoribbons
 
-The [`Graphene`](Graphene/) directory contains the Python implementations for the proximitized graphene system.
+The [Graphene](Graphene/) directory contains the Python implementations for the proximitized graphene system.
 
-General information is provided in:
-
-[`Graphene/README.md`](Graphene/README.md)
+General information is provided in the [Graphene documentation](Graphene/README.md).
 
 The graphene calculations are divided into two parts.
 
-#### Polarization-resolved local density of states
+### Polarization-resolved local density of states
 
-The [`Graphene/ldos_polarisation`](Graphene/ldos_polarisation/) directory contains the codes for calculating and plotting the polarization-resolved local density of states.
+The [ldos_polarisation](Graphene/ldos_polarisation/) directory contains the codes for calculating and plotting the polarization-resolved local density of states.
 
-Detailed instructions are provided in:
+Detailed instructions are provided in the [corresponding README](Graphene/ldos_polarisation/README.md).
 
-[`Graphene/ldos_polarisation/README.md`](Graphene/ldos_polarisation/README.md)
+### Variation with strain
 
-#### Variation with strain
+The [vs_strain](Graphene/vs_strain/) directory contains the codes for calculating and plotting the variation of the relevant quantities with strain.
 
-The [`Graphene/vs_strain`](Graphene/vs_strain/) directory contains the codes for calculating and plotting the variation of the relevant quantities with strain.
+Detailed instructions are provided in the [corresponding README](Graphene/vs_strain/README.md).
 
-Detailed instructions are provided in:
+## Getting started
 
-[`Graphene/vs_strain/README.md`](Graphene/vs_strain/README.md)
+Download or clone the repository and navigate to the directory corresponding to the physical system of interest.
+
+Each package provides its own documentation describing the software requirements, input parameters, and execution procedures.
+
+- [MATLAB simulations for semiconductor nanowires](Nanowires/README.md)
+- [Python simulations for graphene nanoribbons](Graphene/README.md)
+
+## Citation
+
+If you use this code in your research, please cite the accompanying manuscript.
+
+S. Karoliya, Ekta, and G. Sharma, *Strain-controlled crossover between Majorana and Andreev bound states in disordered superconductor-semiconductor heterostructures*, [arXiv:2605.11066](https://arxiv.org/abs/2605.11066) (2026).
