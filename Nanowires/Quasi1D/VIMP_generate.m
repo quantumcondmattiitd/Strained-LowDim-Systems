@@ -11,18 +11,18 @@ function Vimp = VIMP_generate(Nx, Ny, as, V0, lambda, impdens, seed)
 %   seed    : Seed for the random-number generator for reproducibility
 %
 % OUTPUT:
-%   Vimp    : Ny x Nx matrix of random impurity potentials
+%   Vimp    : Ny-by-Nx chemical-potential variation in meV (Vdis = -Vimp).
 
 % Set the random number generator seed for reproducibility
 rng(seed);
 
-% total number of impurites in the lattice
+% Number of impurities on the rectangular lattice.
 Nd = floor(impdens*Ny*Nx);
 
-% amplitude Ai of impurities 
-AA = normrnd(0,1,[1,Nd]);
+% Independent standard normal impurity amplitudes.
+AA = randn(1,Nd); % Standard normal samples.
 
-% position of impurities 
+% Sample the longitudinal and transverse impurity positions.
 Posimpx = zeros(Nd,1);
 Posimpy = zeros(Nd,1);
 for nd = 1:Nd

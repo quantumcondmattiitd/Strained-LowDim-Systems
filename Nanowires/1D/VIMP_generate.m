@@ -10,7 +10,7 @@ function Vimp = VIMP_generate(N, as, V0, lambda, nd, seed)
 %   seed   : Seed for the random-number generator
 %
 % OUTPUT:
-%   Vimp   : Random impurity potential at each lattice site
+%   Vimp   : Chemical-potential variation at each site in meV (Vdis = -Vimp).
 
 % Initialize the random-number generator for reproducibility
 rng(seed);
