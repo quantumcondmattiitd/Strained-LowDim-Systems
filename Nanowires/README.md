@@ -19,7 +19,7 @@ Use these models to track where low-energy states localize as strain, disorder o
 
 The examples were tested with **MATLAB R2023b**. Generating new 1D disorder uses `normrnd` from Statistics and Machine Learning Toolbox. Clean and stored runs and the strip disorder generator use base MATLAB.
 
-Start in the repository root, with a writable copy of the files. Save any open work first. The main scripts clear workspace variables, and `Wavefunction_plot_all4.m` closes open figures. Run each model from its own folder. Both folders contain a function named `VIMP_generate.m` with different inputs. If MATLAB reports an input-count error, run `which VIMP_generate -all` and check that the intended folder appears first.
+Start in the `Nanowires` directory of a writable local copy of the repository. This directory contains the `1D` and `Quasi1D` subdirectories. Save any open work first. The main scripts clear workspace variables, and `Wavefunction_plot_all4.m` closes open figures. Run each model from its own folder. Both folders contain a function named `VIMP_generate.m` with different inputs. If MATLAB reports an input-count error, run `which VIMP_generate -all` and check that the intended folder appears first.
 
 **Single chain.** Run this block in the MATLAB Command Window. The figure shows the two component densities. The four numbers are the splitting and excitation scale in units of $\Delta$, followed by the left and right polarizations.
 
@@ -56,6 +56,70 @@ Each script has its own input block. **Replace the existing assignments in a wor
 | Compare densities and $M(x)$ at different scalar coefficients | [run_Cseries_Wavefunction_plot_all4.m](1D/run_Cseries_Wavefunction_plot_all4.m) | `cfg` block. Check `cfg.make_overview` before running. |
 | Repeat a field sweep for several scalar coefficients | [run_Cseries_Energy_spectrum_MPOL_plot.m](1D/run_Cseries_Energy_spectrum_MPOL_plot.m) | `C_values_meV` and the `cfg` block |
 | Calculate a quasi-1D strip at one field | [Quasi1Dwire_Wavefunction.m](Quasi1D/Quasi1Dwire_Wavefunction.m) | Section 1 contains the model, strain, disorder, solver and export settings. |
+
+### Relationship between the 1D simulation scripts
+
+Several scripts evaluate the same physical observables using the same underlying Bogoliubov–de Gennes Hamiltonian. They are provided separately to facilitate individual calculations, comparisons between strain-response channels, and systematic parameter studies.
+
+- **Single-configuration calculations.**
+  `Wavefunction_plot.m` calculates the spatial distribution of the Majorana components at a fixed Zeeman field, whereas `Energy_spectrum_MPOL_plot.m` calculates the energy spectrum, energy            splitting, excitation scale, and Majorana polarization as functions of the Zeeman field.
+
+- **Comparison of strain-response channels.**
+  `Wavefunction_plot_all4.m` compares the scalar band-edge shift, hopping and Rashba spin–orbit modulation, and their combined contribution for the same strain profile and disorder realization.       The corresponding spectral calculations can be performed using `Energy_spectrum_MPOL_plot.m` by selecting each response channel separately.
+
+- **Dependence on the scalar-response coefficient.**
+  `run_Cseries_Wavefunction_plot_all4.m` and `run_Cseries_Energy_spectrum_MPOL_plot.m` automate calculations for a specified set of scalar-response coefficients $C_{\varepsilon}$. The former          evaluates the spatial distributions of the Majorana components and the corresponding profiles of $M(x)$ at a fixed Zeeman field. The latter performs a Zeeman-field sweep for each coefficient.
+
+The coefficient-series scripts allow the magnitude and sign of $C_{\varepsilon}$ to be varied while keeping the remaining model parameters, strain profile, and disorder realization fixed.
+
+### Organization of the supporting functions
+
+#### Single-coefficient calculations and parameter scans
+
+The coefficient-series scripts use dedicated computational routines to perform repeated calculations.
+
+- `calculate_Cseries_wavefunction_1D.m` evaluates the low-energy states, Majorana-component densities, polarization, and the spatial profile of $M(x)$ for a specified scalar-response coefficient.
+
+- `Energy_spectrum_MPOL_plot_one_C.m` performs a Zeeman-field sweep for a single scalar-response coefficient using the parameters supplied by `run_Cseries_Energy_spectrum_MPOL_plot.m`.
+
+These routines are called automatically by their respective coefficient-series scripts.
+
+#### Additional strain-response comparison
+
+The script `run_four_modes_energy_MPOL.m` provides an extended comparison of the strain-response channels, including an additional reference calculation in which the kinetic diagonal is held fixed under hopping modulation.
+
+The three physical strain-response channels considered in the main analysis are `band_shift_only`, `kinetic_soc_only`, and `combined`.
+
+#### Visualization and data export
+
+The functions with the prefix `Cseries7_` provide individual plots, comparative layouts, graphical labels, and data visualization for the coefficient-dependent calculations. They are called automatically by the corresponding simulation scripts.
+
+The comparative overview layouts require seven scalar-response coefficients. For calculations involving any other number of coefficients, set `cfg.make_overview = false`.
+
+#### Relationship between the 1D and quasi-1D implementations
+
+The `1D` and `Quasi1D` directories are organized as self-contained simulation packages.
+
+Both directories contain `build_strain_model_1D.m`. The quasi-1D implementation uses this function to construct the strain-dependent coefficients along the longitudinal and transverse directions through `build_strain_model_quasi1D.m`.
+
+Both directories also contain a function named `VIMP_generate.m`, with separate implementations for the respective system geometries. The 1D implementation specifies the impurity density per micrometre, whereas the quasi-1D implementation specifies the impurity density per lattice site.
+
+Each simulation should therefore be executed from its corresponding model directory.
+
+#### Quasi-1D diagonalization and physical observables
+
+The quasi-1D implementation separates the numerical solution of the BdG Hamiltonian from the evaluation of physical observables.
+
+- `solve_low_energy_quasi1D.m` calculates the eigenvalues and eigenvectors using the selected numerical solver.
+- `diagnostics_quasi1D.m` evaluates the low-energy spectral quantities, spatial densities, Majorana polarization, and polarization correlation.
+
+Both functions are called by `Quasi1Dwire_Wavefunction.m`.
+
+#### Validation routines
+
+- `validate_Cseries_graphics_fix.m` checks the graphical functionality required for the coefficient-dependent spectral plots before performing the field sweeps.
+
+- `validate_quasi1D.m` performs numerical consistency checks on a reduced lattice, including Hermiticity, particle-hole symmetry, the single-chain limit, agreement between full and sparse diagonalization, and selected properties of Majorana polarization.
 
 ## Model parameters
 
