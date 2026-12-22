@@ -447,10 +447,9 @@ In `1D`, use **W** for `Wavefunction_plot.m` and **E** for `Energy_spectrum_MPOL
 | 10(a-i), 10(b-i) | W, E | `'clean'` | `'both'` | 4.17 | `0` |
 | 11(a-i–vi) | W | `'clean'` | `'one'` | 4.17 | `0, 0.004, 0.008, 0.010, 0.024, 0.029` |
 | 11(b-i–v) | E | `'clean'` | `'one'` | Sweep | `0, 0.004, 0.008, 0.010, 0.024` |
-| 11(b-vi) | E | `'clean'` | `'one'` | Sweep | `0.032` inferred from the plotted curve. See below. |
+| 11(b-vi) | E | `'clean'` | `'one'` | Sweep | `0.029` inferred from the plotted curve. See below. |
 | 12(a-i–vi), 12(b-i–vi) | W, E | `'clean'` | `'both'` | 4.17 | `0.005, 0.010, 0.015, 0.020, 0.025, 0.030` |
 
-**Fig. 11(vi).** The fixed-field panel uses 2.90% strain. The 3.20% value for the field sweep was inferred by comparing the plotted curve with calculations on the 106-point grid. To compare the spectrum and spatial density at the same strain as panel (a-vi), run the field sweep with `epsilon0 = 0.029`. At $h/\Delta=6.60517$, the two sweeps give $\xi/\Delta=1.18904$ and $0.98887$ for 2.90% and 3.20%, respectively.
 
 **Field grid.** The 106 values are `HH = linspace(0.05*hc,4.01*hc,106)`, with `hc = sqrt(mu^2 + delta^2)`. The plots use `HH/delta`. The fixed-field densities are calculated at the specified field independently of this grid. Several zero-strain sweeps are identical and can be reused.
 
